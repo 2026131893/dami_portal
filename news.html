@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Latest updates and project news from the DAMI Web Archiving Repository.">
+  <meta name="author" content="DAMI Project Team">
+  <meta name="archive-date" content="2026-12-17">
+  <title>News - DAMI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <img src="assets/images/logo.jpeg" alt="DAMI Logo">
+        </div>
+        <div class="logo-text">
+          <h1>DAMI</h1>
+          <span>Digital Archive of Malay Intangible Heritage</span>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Homepage</a></li>
+          <li><a href="team.html">Our Team</a></li>
+          <li class="dropdown">
+            <a href="httrack.html">Content ▾</a>
+            <div class="dropdown-menu">
+              <a href="httrack.html">HTTrack Archive</a>
+              <a href="webrecorder.html">Webrecorder Archive</a>
+            </div>
+          </li>
+          <li><a href="news.html" class="active">News</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="section-eyebrow">Updates &amp; Announcements</p>
+    <h2 class="section-title">Latest News &amp; Project Updates</h2>
+    <div class="grid-3">
+      <div class="card">
+        <small style="color:#c89b3c; font-weight:700;">December 2026</small>
+        <h3>DAMI Portal Repository Officially Launched</h3>
+        <p style="font-size:0.9rem;">Our team has successfully integrated all three intangible cultural heritage seedlists into a unified web portal with HTML meta tags.</p>
+        <div class="card-readmore">
+          <button class="btn-readmore" onclick="openNewsModal(this)"
+            data-date="December 2026"
+            data-title="DAMI Portal Repository Officially Launched"
+            data-body="The Digital Archive of Malay Intangible Heritage (DAMI) portal is now live as part of our ICM561 Web Archiving project at Universiti Teknologi MARA (UiTM). The portal consolidates resources from Traditional Malay Language &amp; Dialects, Traditional Massage Practices, and Zapin Dance into one unified interface complete with descriptive, technical, and preservation HTML meta tags.">
+            Read More →
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <small style="color:#c89b3c; font-weight:700;">December 2026</small>
+        <h3>Webrecorder Overcomes HTTrack Limitations</h3>
+        <p style="font-size:0.9rem;">Three dynamic websites (Malaycivilization &amp; NLB eResources) failed under HTTrack but were successfully preserved using Webrecorder.</p>
+        <div class="card-readmore">
+          <button class="btn-readmore" onclick="openNewsModal(this)"
+            data-date="December 2026"
+            data-title="Webrecorder Overcomes HTTrack Limitations"
+            data-body="During our web archiving testing phase, three key resources — Malaycivilization (items 148191 &amp; 161090) and NLB eResources Linked Data — could not be captured by HTTrack Website Copier due to dynamic scripts and server restrictions. By adopting Webrecorder (Conifer) as a secondary tool, all three websites were successfully archived in full WARC fidelity.">
+            Read More →
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <small style="color:#c89b3c; font-weight:700;">November 2026</small>
+        <h3>Seedlist Verification Completed</h3>
+        <p style="font-size:0.9rem;">All 25 initial URLs for Traditional Malay Language &amp; Dialects have been audited using mynetcheck and Screaming Frog.</p>
+        <div class="card-readmore">
+          <button class="btn-readmore" onclick="openNewsModal(this)"
+            data-date="November 2026"
+            data-title="Seedlist Verification Completed"
+            data-body="Our team completed the technical auditing of all 25 seed URLs listed in ICM561 SEEDLIST.xlsx. Using mynetcheck and Screaming Frog SEO Spider, we documented CMS platforms, SSL certificates, operating systems, processing times, and total indexed pages prior to executing the archiving tools.">
+            Read More →
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- News Read More Modal -->
+  <div id="newsModal" class="modal-overlay" onclick="if(event.target===this)this.classList.remove('show')">
+    <div class="modal-box" style="max-width:560px;">
+      <div class="modal-header">
+        <span class="modal-badges" id="nDate">DATE</span>
+        <h3 id="nTitle">Title</h3>
+        <button class="modal-close" onclick="document.getElementById('newsModal').classList.remove('show')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="nBody" style="font-size:0.95rem; line-height:1.7; color:#374151;"></p>
+      </div>
+      <div class="modal-footer" style="justify-content:flex-end;">
+        <button class="btn" style="margin:0; padding:0.5rem 1.2rem;" onclick="document.getElementById('newsModal').classList.remove('show')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Digital Archive of Malay Intangible Heritage (DAMI). All Rights Reserved.</p>
+    <p>ICM561 Web Archiving Project &bull; Universiti Teknologi MARA (UiTM)</p>
+  </footer>
+
+  <script>
+    function openNewsModal(btn) {
+      document.getElementById('nDate').textContent = btn.dataset.date;
+      document.getElementById('nTitle').textContent = btn.dataset.title;
+      document.getElementById('nBody').textContent = btn.dataset.body;
+      document.getElementById('newsModal').classList.add('show');
+    }
+  </script>
+
+</body>
+</html>
